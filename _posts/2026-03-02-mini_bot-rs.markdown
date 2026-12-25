@@ -1,10 +1,19 @@
 ---
 layout: post
-title: "🦀 MiniBot.rs｜同一個助理，三種使用方式"
+title: "🦀 MiniBot 作品 03｜Rust｜同一個助理，三種使用方式"
 excerpt: 從終端機的一次提問，到讓應用程式接入對話，看看這個 Rust 原型如何區分不同使用情境。
 date:   2026-03-02 00:00:00 +0800
 categories: jekyll update
 ---
+
+<details class="series-map">
+<summary style="cursor:pointer;font-weight:bold">📚 MiniBot 作品（第 3 篇，共 3 篇）</summary>
+<ul>
+<li><a href="{% post_url 2026-02-21-mini_bot %}">01　Python｜能接著聊的助理</a></li>
+<li><a href="{% post_url 2026-02-22-mini_bot-go %}">02　Go｜讀懂一份交接檔</a></li>
+<li><strong aria-current="page">03　Rust｜同一個助理，三種使用方式（本篇）</strong></li>
+</ul>
+</details>
 
 我想把同一個 Rust 助理用在三個地方。寫腳本時問完就結束，坐在終端機前可以追問，接到其他應用程式時則由常駐的 Gateway 接收訊息。
 
@@ -25,3 +34,7 @@ MiniBot.rs 的 Gateway 依對話編號分開管理紀錄。歷史資料寫進本
 ---
 
 **動手做**　[用 Cargo 逐步驗證三種執行模式](https://docs-axs.pages.dev/2026/03/01/2026-03-02-mini_bot-rs/)
+
+<nav class="series-nav" aria-label="MiniBot 作品篇章導覽">
+<p><a href="{% post_url 2026-02-22-mini_bot-go %}">上一篇 02　Go｜讀懂一份交接檔</a></p>
+</nav>

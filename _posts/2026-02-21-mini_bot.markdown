@@ -1,10 +1,19 @@
 ---
 layout: post
-title: "🐍 mini_bot｜能接著聊的 Python 助理"
+title: "🐍 MiniBot 作品 01｜Python｜能接著聊的助理"
 excerpt: 用兩輪交接對話，看看助理如何沿用上一句的資料，也看看哪些偏好值得另外保存。
 date:   2026-02-21 00:00:00 +0800
 categories: jekyll update
 ---
+
+<details class="series-map">
+<summary style="cursor:pointer;font-weight:bold">📚 MiniBot 作品（第 1 篇，共 3 篇）</summary>
+<ul>
+<li><strong aria-current="page">01　Python｜能接著聊的助理（本篇）</strong></li>
+<li><a href="{% post_url 2026-02-22-mini_bot-go %}">02　Go｜讀懂一份交接檔</a></li>
+<li><a href="{% post_url 2026-03-02-mini_bot-rs %}">03　Rust｜同一個助理，三種使用方式</a></li>
+</ul>
+</details>
 
 我想知道，一個小型助理能不能把剛才說過的事接下去，省掉每次重打背景的麻煩。這個 Python 版本把命令列對話、模型連線和本機紀錄放在一起。
 
@@ -31,3 +40,7 @@ categories: jekyll update
 ---
 
 **動手做**　[檢查對話紀錄和長期記憶](https://docs-axs.pages.dev/2026/02/20/2026-02-21-mini_bot/)
+
+<nav class="series-nav" aria-label="MiniBot 作品篇章導覽">
+<p><a href="{% post_url 2026-02-22-mini_bot-go %}">下一篇 02　Go｜讀懂一份交接檔</a></p>
+</nav>
