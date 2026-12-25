@@ -1,97 +1,28 @@
 ---
 layout: post
-title:  "🧪 [實作驗證] 利用 Claude 的 MCP 功能，指定 Unity 3D 進行操作"
+title: "🧪 [實作驗證] 一句話讓 Unity 場景多一個方塊"
 title_image: /image/github.io/unity-mcp/Unity-MCP01.png
-excerpt: 本網頁主要介紹了如何使用 Claude Desktop 的 MCP 功能來操作 Unity 3D，以及如何安裝和配置 UnityMcpBridge 和 UnityMcpServer。
+excerpt: 我把 Claude Desktop 接上 Unity，錄下從文字指令到場景物件的操作過程。
 date:   2025-03-19 00:00:00 +0800
 categories: jekyll update
 ---
 
-## 操作步驟
-- 在 Unity 3D 新專案中，安裝 Editor (UnityMcpBridge)  
-- 啟動 Python 的 MCP Server (UnityMcpServer)  
-- 設定 Claude 的 MCP 服務設定  
-## 開源來源
-https://github.com/justinpbarnett/unity-mcp/tree/master
+我在 Claude Desktop 輸入 `create a cube`，把驗收的畫面留在 Unity 裡。看影片時，可以先盯著左側的 Hierarchy，看看場景裡何時多出一個物件。
 
-## Demo 影片
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Wr2QiA7FqcE" frameborder="0" allowfullscreen></iframe>
+<iframe title="Claude Desktop 操作 Unity 場景示範" style="display:block;width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/Wr2QiA7FqcE" allowfullscreen></iframe>
 
-## 功能
-- 場景控制: 查看當前場景, 並且生成物件, Component
-- 材質修改: 修改 Material 的顏色和其他 Properties
-- 代碼生成: 查看，創建，自動添加代碼到場景上
-- 編輯器控制: 可以 Undo、Redo、播放遊戲、Build版本
+[在 YouTube 開啟操作影片](https://www.youtube.com/watch?v=Wr2QiA7FqcE)
 
-## 為 Unity 專案安裝 UnityMcpBridge
-把 `unity-mcp\UnityMcpBridge\*.*` 複製到 Unity 新專案的 `Assets` 目錄底下  
-❗❗❗如果你的專案還沒安裝過 `Newtonsoft Json` 會報錯  
-請在 `Packages/manifest.json` 新增 `"com.unity.nuget.newtonsoft-json": "3.2.1"`  
-![newtonsoft-json](/image/github.io/unity-mcp/Unity-MCP02.png)
-成功後會出現一個 `Unity MCP` 選單
-![Unity MCP](/image/github.io/unity-mcp/Unity-MCP01.png)
-綠燈就是設定完成  
-⭐ 本專案已設定完畢，不會設定可以參考本專案 UnityMcpBridge 設定(⭐版權引用自 justinpbarnett)
+## 我做了哪一段？
 
-## 啟動 Python 的 MCP Serve (UnityMcpServer)
-安裝 uv (Python 套件) https://docs.astral.sh/uv/getting-started/installation/?ref=unityflow.dev#__tabbed_1_2
-```shell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-可以在 PowerShell 7 中安裝 uv  
-```
-uv python list
-```
-可以知道 uv 安裝那些 Python 版本  
-```
-uv python install 3.10
-```
-可以安裝 Python 3.10 版本  
-```
-uv python uninstall 3.10
-```
-可以移除 Python 3.10 版本  
+我把 [justinpbarnett 的 Unity MCP](https://github.com/justinpbarnett/unity-mcp) 接到測試專案，整理 Unity 編輯器外掛、Python 服務與 Claude Desktop 的設定，並錄下操作過程。
 
-在 `unity-mcp\UnityMcpServer\src` 目錄下執行 Python 程式  
-```
-uv run --python 3.10 .\server.py
-```
-可以指定 Python 版本執行程式  
-![指定 Python 版本執行程式](/image/github.io/unity-mcp/unity-MCP06.png)
+![Unity 編輯器中的 MCP 連線狀態](/image/github.io/unity-mcp/Unity-MCP01.png)
 
-## 設定 Claude Desktop 的 MCP 設定
-點選 `File` => `Settings`  
-![Settings](/image/github.io/unity-mcp/unity-MCP03.png)
-點選 `Developer` => `Edit Config`  
-![Edit Config](/image/github.io/unity-mcp/unity-MCP04.png)
-會開啟目錄，請打開 `claude_desktop_config.json`  
-新增下面設定  
-![claude_desktop_config.json](/image/github.io/unity-mcp/unity-MCP05.png)
-```json
-{
-  "mcpServers": {
-    "unityMCP": {
-        "command": "uv",
-        "args": [
-            "--directory",
-            "C:\\Users\\chiis\\AppData\\Local\\Programs\\UnityMCP\\UnityMcpServer\\src",
-            "run",
-            "server.py"
-        ]
-    }
-  }
-}
-```
+這個小實驗刻意只要求一個方塊。即使你不熟 Unity，也能把對話裡的要求和場景裡的變化一一對上。至於自動改寫腳本或建置遊戲，還需要另外驗收。
 
-## 操作 Demo
-在 Claude Desktop 中輸入 `create a cube` Unity 3D 新專案就會升成一個 Cube 在編輯器中  
-⭐ 本專案已設定完畢，不會設定可以參考本專案 UnityMcpServer 設定(⭐版權引用自 justinpbarnett)
+[查看我整理的 Unity 專案與服務程式](https://github.com/chiisen/unity-mcp)
 
 ---
 
-[🔗 我的 Github 範例專案: 【unity-mcp】](https://github.com/chiisen/unity-mcp)  
-利用 Claude 的 MCP 功能，指定 Unity 3D 進行操作  
-<!-- Icon 圖片網址可以參考: https://github.com/Ileriayo/markdown-badges -->
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)   
-
----
+**動手做**　[Unity 外掛、Python 服務與 Claude 設定](https://docs-axs.pages.dev/2025/03/18/2025-03-19-unity-mcp/)
