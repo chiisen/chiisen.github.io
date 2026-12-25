@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "📖 WebSpeedReader｜整篇速讀，也能只選一段"
+title_image: /image/github.io/WebSpeedReader.gif
 excerpt: 把 Chrome 網頁整理成可複製的 Markdown 筆記，也能只摘一段，用自己的問題讀文章。
 date:   2024-09-01 00:00:00 +0800
 categories: jekyll update
@@ -9,6 +10,8 @@ categories: jekyll update
 看一篇十幾頁的更新公告，我通常只想先弄清楚兩件事。這次改了什麼？有哪些地方需要我回頭細讀？
 
 我把這個閱讀習慣做成 [WebSpeedReader](https://github.com/chiisen/WebSpeedReader)，一款用來整理網頁的 Chrome 擴充功能。
+
+![WebSpeedReader 早期版本在 Chrome 中摘要網頁的操作示範](/image/github.io/WebSpeedReader.gif)
 
 ## 一則公告，整理成兩行筆記
 
