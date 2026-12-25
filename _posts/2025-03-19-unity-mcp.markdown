@@ -1,27 +1,29 @@
 ---
 layout: post
-title: "🧪 [實作驗證] 一句話讓 Unity 場景多一個方塊"
+title: "🧪 [實作驗證] Unity MCP 賽車場景"
 title_image: /image/github.io/unity-mcp/Unity-MCP01.png
-excerpt: 我把 Claude Desktop 接上 Unity，錄下從文字指令到場景物件的操作過程。
+excerpt: 從賽車遊戲示範看 Claude 如何操作 Unity，另附我整理的整合範例。
 date:   2025-03-19 00:00:00 +0800
 categories: jekyll update
 ---
 
-我在 Claude Desktop 輸入 `create a cube`，把驗收的畫面留在 Unity 裡。看影片時，可以先盯著左側的 Hierarchy，看看場景裡何時多出一個物件。
+[觀看賽車遊戲示範](https://www.youtube.com/watch?v=Wr2QiA7FqcE)
 
-<iframe title="Claude Desktop 操作 Unity 場景示範" style="display:block;width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/Wr2QiA7FqcE" allowfullscreen></iframe>
+<iframe title="Unity MCP 賽車遊戲示範" style="display:block;width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/Wr2QiA7FqcE" allowfullscreen></iframe>
 
-[在 YouTube 開啟操作影片](https://www.youtube.com/watch?v=Wr2QiA7FqcE)
+一句話能讓 Unity 做到什麼程度？這支影片用賽車遊戲當題目。看的時候，可以把注意力放在兩個地方。先看編輯器裡出現了哪些場景物件，再看進入遊戲後，畫面能不能照預期運作。
 
 ## 我做了哪一段？
 
-我把 [justinpbarnett 的 Unity MCP](https://github.com/justinpbarnett/unity-mcp) 接到測試專案，整理 Unity 編輯器外掛、Python 服務與 Claude Desktop 的設定，並錄下操作過程。
+我把 [justinpbarnett 的 Unity MCP](https://github.com/justinpbarnett/unity-mcp) 接到測試專案，整理 Unity 編輯器外掛、Python 服務與 Claude Desktop 的設定。
 
 ![Unity 編輯器中的 MCP 連線狀態](/image/github.io/unity-mcp/Unity-MCP01.png)
 
-這個小實驗刻意只要求一個方塊。即使你不熟 Unity，也能把對話裡的要求和場景裡的變化一一對上。至於自動改寫腳本或建置遊戲，還需要另外驗收。
-
 [查看我整理的 Unity 專案與服務程式](https://github.com/chiisen/unity-mcp)
+
+## 想自己試試看？
+
+第一次接線時，建議先把題目縮小到「新增一個方塊」。場景裡只要多出一個 Cube，就能確認指令已經從對話視窗傳進編輯器。下方教學會帶你完成這一步。
 
 ---
 
