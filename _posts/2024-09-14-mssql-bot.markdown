@@ -40,4 +40,4 @@ categories: jekyll update
 
 ---
 
-**動手做**　[用 PowerShell 和 Git 重現這次差異，不需要連接資料庫](https://docs-axs.pages.dev/2026/12/24/2026-12-25-mssql-bot/)
+**動手做**　[用 PowerShell 和 Git 重現這次差異，不需要連接資料庫](https://docs-axs.pages.dev/2024/09/13/2024-09-14-mssql-bot/)

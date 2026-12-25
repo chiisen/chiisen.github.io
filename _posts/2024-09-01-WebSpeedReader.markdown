@@ -39,4 +39,4 @@ categories: jekyll update
 
 ---
 
-**動手做**　[用三個記號檢查 AI 摘要前抓到了哪些文字](https://docs-axs.pages.dev/2026/12/24/2026-12-25-web-speed-reader/)
+**動手做**　[用三個記號檢查 AI 摘要前抓到了哪些文字](https://docs-axs.pages.dev/2024/08/31/2024-09-01-web-speed-reader/)

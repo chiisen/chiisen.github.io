@@ -25,4 +25,4 @@ categories: jekyll update
 
 ---
 
-**動手做**　[從固定 3 點開始，練習六個面的 CSS 角度與動畫時序](https://docs-axs.pages.dev/2026/12/24/2026-12-25-css-3d-dice/)
+**動手做**　[從固定 3 點開始，練習六個面的 CSS 角度與動畫時序](https://docs-axs.pages.dev/2025/04/21/2025-04-22-css-3d-dice/)
