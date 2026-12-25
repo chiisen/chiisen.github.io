@@ -1,0 +1,38 @@
+---
+layout: post
+title: "📋 Kiro 待辦清單｜改到一半，按取消還回得去嗎？"
+excerpt: 把週五交稿改成週四，臨時又收到新消息。試試取消、確認和重新整理，看看哪一版會留下來。
+date:   2026-12-25 15:00:00 +0800
+categories: jekyll update
+---
+
+「交稿提前一天。」我把清單裡的「週五交稿」改成「週四交稿」，手還沒按下確認，對方又傳來一句：「等一下，我再問問。」
+
+這時我最想要的功能，就是能放心按下取消。
+
+我用 Kiro 整理需求、設計與開發任務，再以 React 和 TypeScript 做出這份待辦清單。展示時，我喜歡從一筆還沒完成的工作開始。
+
+## 同一筆待辦，試兩種結局
+
+> 原始標題　週五交稿
+>
+> 編輯中的文字　週四交稿
+
+雙擊標題，把「五」改成「四」。第一次按 Escape，第二次重新編輯，改完按 Enter。等畫面更新後，再重新整理網頁。
+
+<details>
+<summary style="cursor:pointer;color:#14685e;font-weight:bold">展開看兩次操作留下的結果</summary>
+<p>第一次按 Escape，標題回到「週五交稿」。第二次按 Enter，標題變成「週四交稿」。稍等片刻，在同一個瀏覽器重新整理，仍然是「週四交稿」。</p>
+</details>
+
+## 我在意的是哪一刻才算改完
+
+輸入框裡的字可以先試著改。按下確認後，清單才採用新標題。這個版本把資料留在瀏覽器本機，換到另一台電腦就不會自動帶過去。
+
+如果你也用過一打字就存檔的工具，應該能理解為什麼我會把「取消後恢復原文」單獨寫進需求。你可以在需求 4 找到這一條，再到畫面元件裡對照兩個按鍵的處理。
+
+[對照需求 4](https://github.com/chiisen/KIRO/blob/060d102c115a4dd5ec849fe289a0e77f4a5334c4/.kiro/specs/todo-list/requirements.md) · [查看標題編輯元件](https://github.com/chiisen/KIRO/blob/060d102c115a4dd5ec849fe289a0e77f4a5334c4/src/components/TodoItem/TodoItem.tsx)
+
+---
+
+**動手做**　[用「只看未完成」練習把需求寫成驗收條件](https://docs-axs.pages.dev/2025/07/17/2025-07-18-AWS_KIRO/)
