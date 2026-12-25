@@ -70,3 +70,22 @@ $grey-color: #5c6670;
 .pagination a {
   text-decoration: none;
 }
+
+.site-intro {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.25rem;
+  background: #f6f1e7;
+  border-left: 4px solid $brand-color;
+  border-radius: 6px;
+}
+
+.site-intro p,
+.site-intro ul {
+  margin-bottom: 0.5rem;
+}
+
+.site-intro .site-intro-note {
+  margin-bottom: 0;
+  color: $grey-color;
+  font-size: 0.92rem;
+}
