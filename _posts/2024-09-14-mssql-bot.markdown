@@ -1,36 +1,43 @@
 ---
 layout: post
-title:  "🔗 MS-SQL 變更通知 Discord 機器人"
-title_image: /image/github.io/Alert_Notification.jpg
-excerpt: 最近 DBA 經常性的修改 SP 或函示但是不通知相關人員，為了自立救助，所以寫了機器人，每 10 分鐘做一次比對差異，並且 commit 到本地的 git 目錄，方便查找變更。
+title: "🔔 mssql-bot｜追蹤 SQL Server 變更的 C# 工具"
+excerpt: 用 C# 定期比對 SQL Server 的儲存程序與函式，透過通知找出異動名稱，再回到本機 Git 查看改動的那一行。
 date:   2024-09-14 00:00:00 +0800
 categories: jekyll update
 ---
 
-## MS-SQL 語法檢查機器人
-最近在使用 DBA 提供的儲存程序（SP）進行調用時，
-發生 SP 執行時的例外情況。
-為了解決這個問題，我寫了一個簡單的機器人，
-用於對 SP 進行簡單的除錯，從而避免在應用程序呼叫 SP 時發生例外。
-目前情境是 DBA 新增 output 參數 @Output_ErrorCode 型別為 tinyint 卻給負值，
-導致 SP 運行發生例外，事後反應溝通後，
-卻無法保證是否所有 SP 有類似狀況的問題，
-於是基於自救的需求，誕生次款機器人工具，
-後續有類似情境也可修改擴充使用。
+資料庫裡有幾百支儲存程序，今天只改了其中兩支。打開通知時，我最想知道的是「要先看哪兩支？上一次的內容還找得到嗎？」
+
+我用 C# 和 .NET 8 做了 [mssql-bot](https://github.com/chiisen/mssql-bot)，把 SQL Server 的儲存程序和函式定義存成本機可以回查的版本。通知先列出異動名稱，需要追到某一行時，再打開 Git 看前後差異。
+
+## 一次比對會看見什麼？
+
+我用四個虛構的程序名稱，單獨測試專案裡的比對方法。這裡把結果整理成表格，方便對照。
+
+| 這一輪的變動 | 比對結果 |
+| --- | --- |
+| CheckStock 改了一行 | 列入異動 |
+| ListStock 第一次出現 | 列入異動 |
+| OldReport 從清單消失 | 列入刪除 |
+| Keep 內容相同 | 不列出 |
+
+收到摘要後，先從 CheckStock 看起。打開兩個版本，只要看這一小段就知道下一步該檢查什麼。
+
+```diff
+- SET @Output_ErrorCode = 0
++ SET @Output_ErrorCode = -1
+```
+
+錯誤碼多了一個負號。接下來要確認輸出參數能不能容納負數，以及哪一種庫存狀態會走到這行。
+
+## 兩個可以分開使用的功能
+
+**追蹤變更**　`checkdiffsp` 啟動時先抓一份快照，之後每 10 分鐘比對一次。偵測到差異時，程式會嘗試提交到本機 Git，並依設定發送通知，例如 Discord。兩次檢查之間短暫出現的變更，可能不會留在快照裡。
+
+**檢視程序**　`checksp` 會挑出符合特定寫法的程序，再用 ScriptDom 列出參數和指派資訊。目前的初篩會漏掉上例的負號，因此我把這個限制也放進教學，讓讀者自己拿四個數字驗證。
+
+[查看 C# 比對方法](https://github.com/chiisen/mssql-bot/blob/8382d2744e9844c0be8721d3239180bacc132029/mssql-bot/command/OnTimedEventByCheckDiffSP.cs#L292)
 
 ---
 
-## MS-SQL 變更通知 Discord 機器人
-最近 DBA 經常性的修改 SP 或函示但是不通知相關人員，為了自立救助，
-所以寫了機器人，每 10 分鐘做一次比對差異，
-並且 commit 到本地的 git 目錄，方便查找變更。
-
----
-
-[🔗 我的 Github 專案: 【mssql-bot】](https://github.com/chiisen/mssql-bot)  
-1. MS-SQL 語法檢查機器人。  
-2. MS-SQL 變更通知 Discord 機器人。  
-<!-- Icon 圖片網址可以參考: https://github.com/Ileriayo/markdown-badges -->
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
-
----
+**動手做**　[用 PowerShell 和 Git 重現這次差異，不需要連接資料庫](https://docs-axs.pages.dev/2026/12/24/2026-12-25-mssql-bot/)
