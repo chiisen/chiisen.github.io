@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "📖 WebSpeedReader｜整篇速讀，也能只選一段"
-title_image: /image/github.io/WebSpeedReader.gif
 excerpt: 把 Chrome 網頁整理成可複製的 Markdown 筆記，也能只摘一段，用自己的問題讀文章。
 date:   2024-09-01 00:00:00 +0800
 categories: jekyll update
@@ -11,7 +10,15 @@ categories: jekyll update
 
 我把這個閱讀習慣做成 [WebSpeedReader](https://github.com/chiisen/WebSpeedReader)，一款用來整理網頁的 Chrome 擴充功能。
 
-![WebSpeedReader 在瀏覽器中整理網頁的操作示範](/image/github.io/WebSpeedReader.gif)
+## 一則公告，整理成兩行筆記
+
+假設一篇公告寫著「週六北側步道封閉，南側照常開放，請改由南門進入」。我想在出發前翻到的筆記，讀起來會像這樣。
+
+> **週六封閉**　北側步道
+>
+> **仍可通行**　南側步道，從南門進入
+
+這是用虛構公告整理的格式示例，實際摘要會隨選用的模型與指令而變。
 
 ## 第一次看整篇，第二次只看例外
 
@@ -23,7 +30,7 @@ categories: jekyll update
 
 畫面會逐步顯示摘要，複製時則保留 Markdown 格式。想稍後再整理，可以從最近 10 筆摘要紀錄找回來，或匯出成 JSON。
 
-上方動圖是早期操作示範。目前的專案可以切換模型與摘要風格。實際使用需自行設定 Groq API 金鑰，選取或擷取的文字會傳送到外部服務。
+目前的專案可以切換模型與摘要風格。實際使用需自行設定 Groq API 金鑰，選取或擷取的文字會傳送到外部服務。
 
 [查看安裝方式與原始碼](https://github.com/chiisen/WebSpeedReader#readme)
 
