@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "🤖 ReAct-Agent：結合「推理」與「行動」的 AI 代理框架"
+title: "🧪 [實作驗證] ReAct-Agent：結合「推理」與「行動」的 AI 代理框架"
 excerpt: ReAct (Reasoning and Acting) 是一個結合了「推理」與「行動」的 AI 代理框架，讓大語言模型 (LLM) 能夠像人類一樣解決複雜任務。
 date: 2026-03-06 00:00:00 +0800
 categories: jekyll update

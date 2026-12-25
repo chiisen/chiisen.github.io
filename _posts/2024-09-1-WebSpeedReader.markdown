@@ -15,6 +15,6 @@ Web Speed Reader 中文為"網頁快速閱讀助手"，是一款 Chrome 擴充�
 [🔗 我的 Github 專案: 【Web Speed Reader】](https://github.com/chiisen/WebSpeedReader)  
 Web Speed Reader 中文為"網頁快速閱讀助手"，是一款 Chrome 擴充套件支持 groq 上的 mixtral-8x7b-32768 的 AI 總結工具  
 <!-- Icon 圖片網址可以參考: https://github.com/Ileriayo/markdown-badges -->
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 
 ---

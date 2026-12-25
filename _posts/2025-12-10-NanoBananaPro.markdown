@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "🔗 NanoBananaPro"
+title:  "🧪 [實作驗證] NanoBananaPro"
 title_image: /image/github.io/NanoBananaPro.png
 excerpt: Nano Banana Pro 提示詞工程神器。專為高品質影像生成設計。
 date:   2025-12-10 00:00:00 +0800

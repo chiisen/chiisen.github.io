@@ -1,8 +1,8 @@
 ---
 layout: post
-title:  "🔗 利用 Claude 的 MCP 功能，指定 Unity 3D 進行操作"
+title:  "🧪 [實作驗證] 利用 Claude 的 MCP 功能，指定 Unity 3D 進行操作"
 title_image: /image/github.io/unity-mcp/Unity-MCP01.png
-excerpt: 本網頁主要介绍了如何使用 Claude Desktop 的 MCP 功能来操作 Unity 3D，以及如何安装和配置 UnityMcpBridge 和 UnityMcpServer。
+excerpt: 本網頁主要介紹了如何使用 Claude Desktop 的 MCP 功能來操作 Unity 3D，以及如何安裝和配置 UnityMcpBridge 和 UnityMcpServer。
 date:   2025-03-19 00:00:00 +0800
 categories: jekyll update
 ---

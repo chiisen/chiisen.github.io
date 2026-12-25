@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "🚀 Bruno：現代化開源 API 協作工具方案"
+title: "📝 [技術筆記] Bruno：現代化開源 API 協作工具方案"
 excerpt: 打破雲端綁架，回歸 Git 驅動的 API 開發體驗。Bruno 將 API 請求儲存為純文字檔案，實現真正的 API-as-Code。
 date: 2026-03-05 00:00:00 +0800
 categories: jekyll update
@@ -84,7 +84,7 @@ bru run --env Local --output results.xml --format junit
 
 Bruno 不僅是一個工具，更是一種對 **開發者主權** 的回歸。它讓 API 測試資料不再是孤島，而是與專案代碼並肩作戰的資產。對於重視資安、效能與版控準確性的開發團隊，Bruno 是絕對的首選。
 
-歡迎前往 [chiisen/Bruno](https://github.com/chiisen/Bruno) 貢獻或獲取更多進階技巧！🚀✨
+歡迎前往我的筆記儲存庫 [chiisen/Bruno](https://github.com/chiisen/Bruno) 查看更多整理內容與進階技巧！🚀✨
 
 ---
 

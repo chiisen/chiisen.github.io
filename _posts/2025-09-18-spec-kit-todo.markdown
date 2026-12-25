@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "🔗 spec-kit"
+title:  "🧪 [實作驗證] spec-kit"
 title_image: /image/github.io/Spec-Driven_Development_Toolkit.jpg
 excerpt: Github 推出的Spec-Driven Development (SDD) 工具包spec-kit。
 date:   2025-09-18 00:00:00 +0800
