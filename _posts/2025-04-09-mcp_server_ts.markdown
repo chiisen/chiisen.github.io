@@ -1,33 +1,35 @@
 ---
 layout: post
-title:  "🧪 [實作驗證] 自己為 Claude 寫本地端 MCP Server(TypeScript版)"
+title: "🧪 [實作驗證] TypeScript MCP Server｜濕度 120% 要回報嗎？"
 title_image: /image/github.io/Claude_MCP.gif
-excerpt: MCP Server 就像「AI 的 USB 插槽」，讓 AI 能安全地連接外部資料或工具。舉例：AI 想查電腦檔案或查詢股票價格，MCP Server 就負責幫 AI 取得這些資料或執行操作。
+excerpt: 同一份模擬天氣資料，只改濕度就得到不同結果。這個 TypeScript 作品展示了資料進入 Claude 前的檢查。
 date:   2025-04-09 00:00:00 +0800
 categories: jekyll update
 ---
 
-## 自己為 Claude 寫本地端 MCP Server (TypeScript版)
-MCP Server 就像「AI 的 USB 插槽」，讓 AI 能安全地連接外部資料或工具。
-舉例：AI 查詢指定地區的天氣資訊，MCP Server 就負責幫 AI 取得這些資料或執行操作。
+有一筆天氣資料，城市是台中，氣溫 26 度，濕度卻寫著 120%。你會把這一行放進明天的報表嗎？
 
-### AI 有了 MCP（模型上下文協定）後，將產生以下重大影響：
+我在 [ClaudeLocalMCP.ts](https://github.com/chiisen/ClaudeLocalMCP.ts) 裡，把這個決定放在天氣服務回傳資料之後、交給 Claude 之前。
 
-- AI 不再只是「建議者」，而能主動執行任務。例如，AI 不僅能告訴你怎麼查資料，還能直接幫你查詢資料庫、整理報表、發送郵件，甚至控制智慧家電  
-- AI 可即時存取外部資料與工具，突破只能依賴訓練知識的限制，能根據最新數據做出回應，如即時天氣、最新財經資訊等  
-- AI 回答更精確，能減少「幻覺」問題，因為可直接查證外部資料來源  
-- 開發者只需一次整合 MCP，AI 就能連接多種工具和資料，開發效率大幅提升  
-- 用戶資料安全性提升，因為存取權限可細緻控管，且多數操作在本地端執行  
-總結：MCP 讓 AI 從只能「說」進化到能「做」，大幅擴展應用範圍與價值，推動 AI 進入真正的智能代理（AI Agent）時代  
+## 同一筆資料，只改一個數字
 
-### Weather MCP Server
-這是用來給 Claude 查詢指定地區的天氣資訊  
+我用固定資料測試 `get_weather`，輸入 `Taichung,TW`，讓兩次查詢都直接走到天氣服務。
 
----
+| 模擬服務回傳 | 工具交給用戶端的結果 |
+| --- | --- |
+| 濕度 70% | 回傳城市、氣溫、濕度等六個欄位 |
+| 濕度 120% | 標記錯誤，提示天氣服務回應異常 |
 
-[🔗 我的 Github 範例專案: 【ClaudeLocalMCP.ts】](https://github.com/chiisen/ClaudeLocalMCP.ts)  
-自己為 Claude 寫本地端 MCP Server (TypeScript版) 很簡單，有手就行😁  
-<!-- Icon 圖片網址可以參考: https://github.com/Ileriayo/markdown-badges -->
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)  
+第二次測試連氣溫也沒有送出去。這是這個版本的取捨。下游拿到的是一整份通過檢查的資料，或一個明確的錯誤。
+
+## 為什麼還要多做一次檢查？
+
+TypeScript 能在編譯時檢查我寫的程式。外部服務今天實際傳回什麼，得等資料抵達才知道。我用 Zod 把這兩個時間點接起來。除了濕度，風速也不能是負數。
+
+想看這項決定寫在哪裡，可以從 [server.ts 的 WEATHER_SCHEMA](https://github.com/chiisen/ClaudeLocalMCP.ts/blob/1c4cd363f14b989dde6c6b7c12cc47f50015cc62/src/server.ts) 開始。這是本機執行的天氣工具，示例數字來自模擬測試。
 
 ---
+
+**動手做**　[用同一支測試程式比較兩版 MCP Server](https://docs-axs.pages.dev/2026/12/24/2026-12-25-weather-mcp-ts-js/)
+
+**另一個實作**　[JavaScript 版遇到翻譯失敗會怎麼做？](https://chiisen.github.io/jekyll/update/2025/04/10/mcp_server_js.html)
