@@ -1,15 +1,21 @@
-# 🎨 chiisen.github.io  
-歡迎來到 chiisen 的免費 Jekyll GitHub Pages！ 👋  
-🏡 Sam 的開源作品 (持續累積中 🏃‍♂️)(Jekyll版)  
-🌐 網址： [https://chiisen.github.io](https://chiisen.github.io)  
+# 🎨 chiisen.github.io：Sam 的作品集
+
+這裡是 Sam 的**作品集**，收錄我自己做的 Side Projects，每件作品都附原始碼。主要分兩類：
+
+- **個人作品**：工具、套件、網頁遊戲與聊天機器人。
+- **🧪 [實作驗證]**：用新技術做的試驗與範例專案。
+
+每張作品卡下方的「動手做」，會連到 docs 的完整教學。公司代表作經歷（2005–2018）請看 [104 經歷站](https://104-5nh.pages.dev/)；技術文章與心得請看 [docs 文章分享](https://docs-axs.pages.dev/)。
+
+- 🌐 網址：[https://chiisen.github.io](https://chiisen.github.io)
+- 🛠️ 架構：Jekyll + GitHub Pages
 
 > [!IMPORTANT]
-> - **網站定位**：本網站是 Sam 的 **Public（公開）專案與技術實踐紀錄**，首頁與文章核心內容方向分為三類：
->   - **個人作品**：Side Projects、工具、套件、網頁遊戲與機器人。
->   - **🧪 [實作驗證]**：結合新技術的 PoC 與範例專案。
->   - **📝 [技術筆記]**：工具研究、導入評估與整理紀錄。
-> - **站點分工**：商業／公司代表作經歷（2005–2018）請見 [104 經歷站](https://104-5nh.pages.dev/)。
-> - **權限提醒**：本專案使用免費版 GitHub Pages，**請勿將儲存庫設為 Private（私人）**，否則網站會變成 **404** 而無法存取。
+> 本專案使用免費版 GitHub Pages，**請勿將儲存庫設為 Private（私人）**，否則網站會變成 **404** 而無法存取。
+
+---
+
+以下是本站的開發與部署說明。
 
 ## 🚀 GitHub Pages 
 GitHub 提供的免費靜態網站託管服務，讓你可以輕鬆部署網站，簡直是開發者的福音！ ✨  

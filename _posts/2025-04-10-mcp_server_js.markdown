@@ -29,6 +29,6 @@ categories: jekyll update
 
 ---
 
-**動手做**　[模擬翻譯失敗，看看兩版各送出幾次請求](https://docs-axs.pages.dev/2026/12/24/2026-12-25-weather-mcp-ts-js/)
+**動手做**　[模擬翻譯失敗，看看兩版各送出幾次請求](https://docs-axs.pages.dev/2025/04/08/2025-04-09-weather-mcp-ts-js/)
 
 **另一個實作**　[TypeScript 版怎麼處理濕度 120%？](https://chiisen.github.io/jekyll/update/2025/04/09/mcp_server_ts.html)

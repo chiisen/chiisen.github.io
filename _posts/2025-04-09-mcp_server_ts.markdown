@@ -30,6 +30,6 @@ TypeScript 能在編譯時檢查我寫的程式。外部服務今天實際傳回
 
 ---
 
-**動手做**　[用同一支測試程式比較兩版 MCP Server](https://docs-axs.pages.dev/2026/12/24/2026-12-25-weather-mcp-ts-js/)
+**動手做**　[用同一支測試程式比較兩版 MCP Server](https://docs-axs.pages.dev/2025/04/08/2025-04-09-weather-mcp-ts-js/)
 
 **另一個實作**　[JavaScript 版遇到翻譯失敗會怎麼做？](https://chiisen.github.io/jekyll/update/2025/04/10/mcp_server_js.html)
